@@ -1,0 +1,43 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="edu-page">
+	<h1>{{ _("Results") }}</h1>
+	{% include "templates/includes/edu_student_switcher.html" %}
+	{% for card in cards %}
+	<div class="edu-card">
+		<div class="edu-card-head">
+			<div>
+				<h3>{{ card.exam_name }}</h3>
+				<div class="text-muted">{{ card.academic_term }}</div>
+			</div>
+			<a class="btn btn-default btn-sm" href="{{ card.pdf }}" target="_blank" rel="noopener">⬇ {{ _("Report Card (PDF)") }}</a>
+		</div>
+		<div class="edu-stats">
+			<div class="edu-stat"><b>{{ "%.1f"|format(card.percentage or 0) }}%</b><span>{{ _("Overall") }}</span></div>
+			<div class="edu-stat"><b>{{ card.overall_grade or "-" }}</b><span>{{ _("Grade") }} · {{ _("GPA") }} {{ "%.2f"|format(card.gpa or 0) }}</span></div>
+			<div class="edu-stat {{ 'edu-stat--good' if card.result == 'Pass' else 'edu-stat--bad' }}"><b>{{ _(card.result or "") }}</b><span>{{ _("Result") }}</span></div>
+			{% if school.show_rank_on_report_card and card.rank %}
+			<div class="edu-stat"><b>{{ card.rank }} / {{ card.section_strength }}</b><span>{{ _("Rank in class") }}</span></div>
+			{% endif %}
+		</div>
+		<table class="table edu-table">
+			<thead><tr><th>{{ _("Subject") }}</th><th class="text-right">{{ _("Marks") }}</th><th class="text-right">{{ _("Class Highest") }}</th><th>{{ _("Grade") }}</th><th>{{ _("Result") }}</th></tr></thead>
+			<tbody>
+			{% for s in card.subjects %}
+			<tr>
+				<td>{{ s.subject }}</td>
+				<td class="text-right">{{ "%g"|format(s.marks_obtained or 0) }} / {{ "%g"|format(s.max_marks or 0) }}</td>
+				<td class="text-right text-muted">{{ "%g"|format(s.class_highest or 0) }}</td>
+				<td><b>{{ s.grade or "" }}</b></td>
+				<td class="{{ 'text-success' if s.result == 'Pass' else 'text-danger' }}">{{ _(s.result or "") }}</td>
+			</tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% else %}
+	{% if student %}<div class="edu-card">{{ _("No results have been published yet.") }}</div>{% endif %}
+	{% endfor %}
+</div>
+{% endblock %}

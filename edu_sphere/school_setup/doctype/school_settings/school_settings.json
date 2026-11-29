@@ -1,0 +1,399 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "school_name",
+  "school_logo",
+  "motto",
+  "column_break_2",
+  "address",
+  "phone",
+  "email",
+  "website",
+  "column_break_3",
+  "principal_name",
+  "principal_signature",
+  "currency",
+  "section_break_4",
+  "current_academic_year",
+  "column_break_5",
+  "current_academic_term",
+  "section_break_6",
+  "working_days",
+  "periods",
+  "section_break_7",
+  "min_attendance_percent",
+  "late_counts_as_present",
+  "column_break_8",
+  "notify_guardian_on_absence",
+  "allow_backdated_attendance_days",
+  "section_break_9",
+  "admissions_open",
+  "application_fee",
+  "column_break_10",
+  "admissions_email",
+  "admission_instructions",
+  "section_break_11",
+  "default_grading_scale",
+  "pass_percent",
+  "column_break_12",
+  "rank_method",
+  "show_rank_on_report_card",
+  "section_break_13",
+  "fee_due_days",
+  "late_fee_amount",
+  "late_fee_grace_days",
+  "column_break_14",
+  "auto_generate_invoices",
+  "invoice_generation_day",
+  "send_fee_reminders"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "School"
+  },
+  {
+   "default": "My School",
+   "fieldname": "school_name",
+   "fieldtype": "Data",
+   "label": "School Name"
+  },
+  {
+   "fieldname": "school_logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "motto",
+   "fieldtype": "Data",
+   "label": "Motto"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "principal_name",
+   "fieldtype": "Data",
+   "label": "Principal Name"
+  },
+  {
+   "description": "Printed on report cards.",
+   "fieldname": "principal_signature",
+   "fieldtype": "Attach Image",
+   "label": "Principal Signature"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Academic Calendar"
+  },
+  {
+   "fieldname": "current_academic_year",
+   "fieldtype": "Link",
+   "label": "Current Academic Year",
+   "options": "Academic Year"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_academic_term",
+   "fieldtype": "Link",
+   "label": "Current Term",
+   "options": "Academic Term"
+  },
+  {
+   "description": "Default bell schedule used to build timetables.",
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Daily Periods"
+  },
+  {
+   "default": "Monday\nTuesday\nWednesday\nThursday\nFriday",
+   "description": "One day per line.",
+   "fieldname": "working_days",
+   "fieldtype": "Small Text",
+   "label": "Working Days"
+  },
+  {
+   "fieldname": "periods",
+   "fieldtype": "Table",
+   "label": "Periods",
+   "options": "School Period"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Attendance"
+  },
+  {
+   "default": "75",
+   "fieldname": "min_attendance_percent",
+   "fieldtype": "Percent",
+   "label": "Minimum Attendance Required (%)"
+  },
+  {
+   "default": "1",
+   "fieldname": "late_counts_as_present",
+   "fieldtype": "Check",
+   "label": "Late Counts as Present"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_guardian_on_absence",
+   "fieldtype": "Check",
+   "label": "Email Guardians When a Student is Absent"
+  },
+  {
+   "default": "3",
+   "fieldname": "allow_backdated_attendance_days",
+   "fieldtype": "Int",
+   "label": "Teachers Can Edit Attendance Up To (Days Back)"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Admissions"
+  },
+  {
+   "default": "1",
+   "fieldname": "admissions_open",
+   "fieldtype": "Check",
+   "label": "Online Admissions Open"
+  },
+  {
+   "fieldname": "application_fee",
+   "fieldtype": "Currency",
+   "label": "Application Fee",
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "admissions_email",
+   "fieldtype": "Data",
+   "label": "Admissions Office Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "admission_instructions",
+   "fieldtype": "Text Editor",
+   "label": "Instructions Shown on the Application Form"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Examinations"
+  },
+  {
+   "fieldname": "default_grading_scale",
+   "fieldtype": "Link",
+   "label": "Default Grading Scale",
+   "options": "Grading Scale"
+  },
+  {
+   "default": "40",
+   "fieldname": "pass_percent",
+   "fieldtype": "Percent",
+   "label": "Overall Pass Percentage"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Standard (1, 2, 2, 4)",
+   "fieldname": "rank_method",
+   "fieldtype": "Select",
+   "label": "Ranking",
+   "options": "Standard (1, 2, 2, 4)\nDense (1, 2, 2, 3)"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_rank_on_report_card",
+   "fieldtype": "Check",
+   "label": "Show Rank on Report Card"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Fees"
+  },
+  {
+   "default": "10",
+   "fieldname": "fee_due_days",
+   "fieldtype": "Int",
+   "label": "Invoice Due After (Days)"
+  },
+  {
+   "default": "0",
+   "description": "Charged once on each overdue invoice. 0 disables late fees.",
+   "fieldname": "late_fee_amount",
+   "fieldtype": "Currency",
+   "label": "Late Fee (Fixed)",
+   "options": "currency"
+  },
+  {
+   "default": "5",
+   "fieldname": "late_fee_grace_days",
+   "fieldtype": "Int",
+   "label": "Late Fee Grace Period (Days)"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_generate_invoices",
+   "fieldtype": "Check",
+   "label": "Generate Monthly Invoices Automatically"
+  },
+  {
+   "default": "1",
+   "depends_on": "auto_generate_invoices",
+   "fieldname": "invoice_generation_day",
+   "fieldtype": "Int",
+   "label": "Generate On Day of Month"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_fee_reminders",
+   "fieldtype": "Check",
+   "label": "Send Fee Reminders to Guardians"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Setup",
+ "name": "School Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Principal",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Teacher",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Admissions Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Accountant",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

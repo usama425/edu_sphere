@@ -1,0 +1,11 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 560px;">
+	<p>{{ _("Dear Parent,") }}</p>
+	{% if overdue %}
+	<p>{{ _("The fee of <b>{0}</b> for {1} ({2}) was due on {3} and is now <b style='color:#b91c1c'>overdue</b>.").format(amount, student_name, period, due_date) }}</p>
+	{% else %}
+	<p>{{ _("This is a reminder that <b>{0}</b> for {1} ({2}) is due on <b>{3}</b>.").format(amount, student_name, period, due_date) }}</p>
+	{% endif %}
+	<p>{{ _("Invoice") }}: {{ invoice }}</p>
+	<p><a href="{{ portal_link }}" style="background: #1e40af; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none;">{{ _("View Fees") }}</a></p>
+	<p>{{ _("If you have already paid, please ignore this message.") }}<br>{{ school_name }}</p>
+</div>

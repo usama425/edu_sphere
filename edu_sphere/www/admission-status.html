@@ -1,0 +1,56 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="edu-page">
+	<h1>{{ _("Track Your Application") }}</h1>
+	<form id="edu-status-form" class="edu-card edu-form">
+		<div class="edu-grid">
+			<label>{{ _("Application Number") }}<input name="application" class="form-control" placeholder="ADM-2026-00001" required></label>
+			<label>{{ _("Guardian Email") }}<input name="email" type="email" class="form-control" required></label>
+		</div>
+		<button class="btn btn-primary mt-2" type="submit">{{ _("Check Status") }}</button>
+	</form>
+	<div id="edu-status-result"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	const STEPS = ["Submitted", "Under Review", "Interview Scheduled", "Approved", "Enrolled"];
+	const form = document.getElementById("edu-status-form");
+	const params = new URLSearchParams(window.location.search);
+	if (params.get("application")) form.application.value = params.get("application");
+	const esc = (s) => frappe.utils.escape_html(s == null ? "" : String(s));
+
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		frappe.call({
+			method: "edu_sphere.api.get_application_status",
+			args: { application: form.application.value, email: form.email.value },
+			callback(r) {
+				const d = r.message;
+				if (!d) return;
+				const closed = ["Rejected", "Withdrawn"].includes(d.status);
+				const reached = STEPS.indexOf(d.status);
+				const steps = closed
+					? `<div class="edu-step edu-step--bad">${esc(__(d.status))}</div>`
+					: STEPS.map((s, i) => `<div class="edu-step ${i <= reached ? "edu-step--done" : ""}">${esc(__(s))}</div>`).join("");
+				document.getElementById("edu-status-result").innerHTML = `
+					<div class="edu-card">
+						<h3>${esc(d.applicant_name)}</h3>
+						<p class="text-muted">${esc(d.name)} · ${esc(d.applying_for)} · ${esc(d.academic_year)}</p>
+						<div class="edu-steps">${steps}</div>
+						${d.interview_datetime && d.status === "Interview Scheduled"
+							? `<p class="mt-3"><b>${esc(__("Interview / assessment"))}:</b> ${esc(String(d.interview_datetime).slice(0, 16))}</p>` : ""}
+					</div>`;
+			},
+		});
+	});
+	if (params.get("application") && params.get("email")) {
+		form.email.value = params.get("email");
+		form.requestSubmit();
+	}
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,17 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 580px;">
+	<p>{{ _("Dear {0},").format(doc.guardian_name) }}</p>
+	{% if doc.status == "Submitted" %}
+	<p>{{ _("Thank you for applying to {0}. We have received the application for <b>{1}</b> ({2}).").format(school_name, doc.applicant_name, doc.applying_for) }}</p>
+	{% elif doc.status == "Interview Scheduled" %}
+	<p>{{ _("We would like to meet <b>{0}</b> for an interview / assessment on <b>{1}</b>.").format(doc.applicant_name, frappe.format(doc.interview_datetime, {"fieldtype": "Datetime"})) }}</p>
+	{% elif doc.status == "Approved" %}
+	<p>{{ _("We are pleased to inform you that <b>{0}</b> has been offered admission to {1}.").format(doc.applicant_name, doc.applying_for) }}</p>
+	{% elif doc.status == "Enrolled" %}
+	<p>{{ _("<b>{0}</b> is now enrolled in {1}. Welcome to {2}!").format(doc.applicant_name, doc.class_section, school_name) }}</p>
+	{% elif doc.status == "Rejected" %}
+	<p>{{ _("Thank you for your interest. We are unable to offer admission to <b>{0}</b> this time.").format(doc.applicant_name) }}</p>
+	{% endif %}
+	<p>{{ _("Application number") }}: <b>{{ doc.name }}</b></p>
+	<p><a href="{{ status_link }}" style="background: #1e40af; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none;">{{ _("Track Application") }}</a></p>
+	<p>{{ _("Regards,") }}<br>{{ _("Admissions Office") }}, {{ school_name }}</p>
+</div>

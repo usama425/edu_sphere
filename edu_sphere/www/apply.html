@@ -1,0 +1,121 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="edu-page edu-apply">
+	<h1>{{ _("Apply for Admission") }}</h1>
+	<p class="text-muted">{{ options.school_name }}</p>
+
+	{% if not options.open or not options.years %}
+	<div class="edu-card edu-card--warning">{{ _("Online admissions are closed at the moment. Please contact the school office.") }}</div>
+	{% else %}
+	{% if options.instructions %}<div class="edu-card">{{ options.instructions }}</div>{% endif %}
+
+	<form id="edu-apply-form" class="edu-card edu-form" autocomplete="on">
+		<h4>{{ _("Applicant") }}</h4>
+		<div class="edu-grid">
+			<label>{{ _("Academic Year") }} *
+				<select name="academic_year" class="form-control" required>
+					{% for y in options.years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+				</select></label>
+			<label>{{ _("Applying for Class") }} *
+				<select name="applying_for" class="form-control" required>
+					<option value="">{{ _("Select…") }}</option>
+					{% for c in options.classes %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+				</select></label>
+			<label>{{ _("First Name") }} *<input name="first_name" class="form-control" required maxlength="140"></label>
+			<label>{{ _("Last Name") }}<input name="last_name" class="form-control" maxlength="140"></label>
+			<label>{{ _("Date of Birth") }} *<input name="date_of_birth" type="date" class="form-control" required></label>
+			<label>{{ _("Gender") }} *
+				<select name="gender" class="form-control" required>
+					<option value="">{{ _("Select…") }}</option>
+					<option>Male</option><option>Female</option><option>Other</option>
+				</select></label>
+			<label>{{ _("Previous School") }}<input name="previous_school" class="form-control"></label>
+			<label>{{ _("Last Class Completed") }}<input name="previous_class" class="form-control"></label>
+		</div>
+
+		<h4>{{ _("Parent / Guardian") }}</h4>
+		<div class="edu-grid">
+			<label>{{ _("Full Name") }} *<input name="guardian_name" class="form-control" required></label>
+			<label>{{ _("Relation") }}
+				<select name="guardian_relation" class="form-control">
+					<option>Father</option><option>Mother</option><option>Guardian</option><option>Other</option>
+				</select></label>
+			<label>{{ _("Email") }} *<input name="guardian_email" type="email" class="form-control" required></label>
+			<label>{{ _("Mobile") }} *<input name="guardian_mobile" type="tel" class="form-control" required></label>
+		</div>
+		<label>{{ _("Address") }}<textarea name="address" class="form-control" rows="2"></textarea></label>
+
+		<h4>{{ _("Documents (optional)") }}</h4>
+		<p class="text-muted small">{{ _("If uploading is not available you can bring the documents to the school office.") }}</p>
+		<div class="edu-grid">
+			<label>{{ _("Photo") }}<input type="file" data-field="photo" accept="image/*" class="form-control"></label>
+			<label>{{ _("Birth Certificate") }}<input type="file" data-field="birth_certificate" accept="image/*,.pdf" class="form-control"></label>
+		</div>
+		<input type="text" name="website" class="edu-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+		<button type="submit" class="btn btn-primary btn-lg mt-3">{{ _("Submit Application") }}</button>
+	</form>
+
+	<div id="edu-apply-done" class="edu-card edu-card--success" style="display: none"></div>
+	{% endif %}
+	<p class="mt-3"><a href="/admission-status">{{ _("Already applied? Track your application") }}</a></p>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	const form = document.getElementById("edu-apply-form");
+	if (!form) return;
+
+	async function upload(input) {
+		const file = input.files && input.files[0];
+		if (!file) return null;
+		const data = new FormData();
+		data.append("file", file, file.name);
+		data.append("is_private", "1");
+		try {
+			const r = await fetch("/api/method/upload_file", {
+				method: "POST",
+				headers: { "X-Frappe-CSRF-Token": frappe.csrf_token },
+				body: data,
+			});
+			if (!r.ok) return null;
+			return (await r.json()).message.file_url;
+		} catch (e) {
+			return null;
+		}
+	}
+
+	form.addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const button = form.querySelector("button[type=submit]");
+		button.disabled = true;
+		const args = Object.fromEntries(new FormData(form).entries());
+		for (const input of form.querySelectorAll("input[type=file]")) {
+			const url = await upload(input);
+			if (url) args[input.dataset.field] = url;
+		}
+		frappe.call({
+			method: "edu_sphere.api.submit_application",
+			args,
+			callback(r) {
+				if (!r.message) return;
+				form.style.display = "none";
+				const done = document.getElementById("edu-apply-done");
+				done.innerHTML = `<h3>{{ _("Application received") }}</h3>
+					<p>{{ _("Your application number is") }} <b>${frappe.utils.escape_html(r.message.application)}</b>.
+					{{ _("Keep it to track the status. We have emailed a confirmation to the guardian email address.") }}</p>
+					<a class="btn btn-default" href="/admission-status?application=${encodeURIComponent(r.message.application)}">{{ _("Track Application") }}</a>`;
+				done.style.display = "block";
+				window.scrollTo(0, 0);
+			},
+			always() {
+				button.disabled = false;
+			},
+		});
+	});
+})();
+</script>
+{% endblock %}

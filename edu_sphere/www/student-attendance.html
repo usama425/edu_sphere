@@ -1,0 +1,42 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="edu-page">
+	<h1>{{ _("Attendance") }}</h1>
+	{% include "templates/includes/edu_student_switcher.html" %}
+	{% if student %}
+	<div class="edu-stats">
+		<div class="edu-stat"><b>{{ month_percent }}%</b><span>{{ month.strftime("%B %Y") }}</span></div>
+		<div class="edu-stat"><b>{{ term_percent }}%</b><span>{{ _("This term") }}</span></div>
+		<div class="edu-stat"><b>{{ counts.get("Absent", 0) }}</b><span>{{ _("Days absent this month") }}</span></div>
+		<div class="edu-stat"><b>{{ counts.get("Late", 0) }}</b><span>{{ _("Late arrivals") }}</span></div>
+	</div>
+
+	<div class="edu-card">
+		<div class="edu-cal-nav">
+			<a href="?student={{ student.name | urlencode }}&month={{ prev_month }}">‹ {{ _("Previous") }}</a>
+			<b>{{ month.strftime("%B %Y") }}</b>
+			<a href="?student={{ student.name | urlencode }}&month={{ next_month }}">{{ _("Next") }} ›</a>
+		</div>
+		<table class="edu-calendar">
+			<tr>{% for d in [_("Mon"), _("Tue"), _("Wed"), _("Thu"), _("Fri"), _("Sat"), _("Sun")] %}<th>{{ d }}</th>{% endfor %}</tr>
+			{% for week in weeks %}
+			<tr>
+				{% for day in week %}
+				{% set status = day.record.status if day.record else "" %}
+				<td class="{{ '' if day.in_month else 'edu-cal-out' }} {{ 'edu-cal-' ~ status|lower|replace(' ', '-') if status else '' }}"
+					title="{{ _(status) if status else '' }}{{ ': ' ~ day.record.remarks if day.record and day.record.remarks else '' }}">
+					<span>{{ day.date.day }}</span>{% if status %}<small>{{ _(status) }}</small>{% endif %}
+				</td>
+				{% endfor %}
+			</tr>
+			{% endfor %}
+		</table>
+		<div class="edu-legend">
+			<span class="edu-cal-present">{{ _("Present") }}</span><span class="edu-cal-absent">{{ _("Absent") }}</span>
+			<span class="edu-cal-late">{{ _("Late") }}</span><span class="edu-cal-half-day">{{ _("Half Day") }}</span><span class="edu-cal-leave">{{ _("Leave") }}</span>
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

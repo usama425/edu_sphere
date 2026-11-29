@@ -1,0 +1,7 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 560px;">
+	<p>{{ _("Dear Parent,") }}</p>
+	<p>{{ _("<b>{0}</b> ({1}) was marked <b>absent</b> on {2}.").format(student_name, class_section, date) }}</p>
+	<p>{{ _("If this was planned, please send a leave request through the parent portal.") }}</p>
+	<p><a href="{{ portal_link }}">{{ portal_link }}</a></p>
+	<p>{{ _("Regards,") }}<br>{{ school_name }}</p>
+</div>

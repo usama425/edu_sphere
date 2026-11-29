@@ -1,0 +1,50 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+{% macro money(v) %}{{ frappe.format(v or 0, {"fieldtype": "Currency"}, currency=currency) }}{% endmacro %}
+<div class="edu-page">
+	<h1>{{ _("Fees") }}</h1>
+	{% include "templates/includes/edu_student_switcher.html" %}
+	{% if student %}
+	<div class="edu-stats">
+		<div class="edu-stat {{ 'edu-stat--bad' if total_outstanding else 'edu-stat--good' }}"><b>{{ money(total_outstanding) }}</b><span>{{ _("Outstanding") }}</span></div>
+	</div>
+	<div class="edu-card">
+		<h4>{{ _("Invoices") }}</h4>
+		<table class="table edu-table">
+			<thead><tr><th>{{ _("Invoice") }}</th><th>{{ _("Period") }}</th><th>{{ _("Due") }}</th><th class="text-right">{{ _("Amount") }}</th><th class="text-right">{{ _("Outstanding") }}</th><th>{{ _("Status") }}</th><th></th></tr></thead>
+			<tbody>
+			{% for inv in invoices %}
+			<tr>
+				<td>{{ inv.name }}</td><td>{{ inv.billing_period or "" }}</td>
+				<td>{{ frappe.format(inv.due_date, {"fieldtype": "Date"}) }}</td>
+				<td class="text-right">{{ money(inv.grand_total) }}</td>
+				<td class="text-right"><b>{{ money(inv.outstanding_amount) }}</b></td>
+				<td><span class="edu-pill edu-pill--{{ inv.status|lower|replace(' ', '-') }}">{{ _(inv.status) }}</span></td>
+				<td><a href="{{ inv.pdf }}" target="_blank" rel="noopener">PDF</a></td>
+			</tr>
+			{% else %}
+			<tr><td colspan="7" class="text-muted">{{ _("No invoices yet.") }}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	<div class="edu-card">
+		<h4>{{ _("Payments") }}</h4>
+		<table class="table edu-table">
+			<thead><tr><th>{{ _("Receipt") }}</th><th>{{ _("Date") }}</th><th>{{ _("Mode") }}</th><th class="text-right">{{ _("Amount") }}</th><th></th></tr></thead>
+			<tbody>
+			{% for p in payments %}
+			<tr>
+				<td>{{ p.name }}</td><td>{{ frappe.format(p.payment_date, {"fieldtype": "Date"}) }}</td><td>{{ _(p.mode_of_payment) }}</td>
+				<td class="text-right">{{ money(p.paid_amount) }}</td><td><a href="{{ p.pdf }}" target="_blank" rel="noopener">{{ _("Receipt") }}</a></td>
+			</tr>
+			{% else %}
+			<tr><td colspan="5" class="text-muted">{{ _("No payments yet.") }}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

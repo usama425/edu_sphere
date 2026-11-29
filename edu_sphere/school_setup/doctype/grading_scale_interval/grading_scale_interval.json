@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "grade",
+  "min_percent",
+  "grade_point",
+  "description",
+  "is_fail"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "grade",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Grade",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "min_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "From (%)",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "grade_point",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Grade Point"
+  },
+  {
+   "columns": 3,
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description"
+  },
+  {
+   "columns": 1,
+   "fieldname": "is_fail",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Fail Grade"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Setup",
+ "name": "Grading Scale Interval",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

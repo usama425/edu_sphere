@@ -1,0 +1,4 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 560px;">
+	<p>{{ _("Dear Parent,") }}</p>
+	<p>{{ _("The leave request for <b>{0}</b> from {1} to {2} has been <b>{3}</b>.").format(doc.student_name, frappe.format(doc.from_date, {"fieldtype": "Date"}), frappe.format(doc.to_date, {"fieldtype": "Date"}), _(doc.status).lower()) }}</p>
+</div>

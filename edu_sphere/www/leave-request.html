@@ -1,0 +1,64 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="edu-page">
+	<h1>{{ _("Leave Request") }}</h1>
+	{% include "templates/includes/edu_student_switcher.html" %}
+	{% if student %}
+	<form id="edu-leave-form" class="edu-card edu-form">
+		<input type="hidden" name="student" value="{{ student.name }}">
+		<div class="edu-grid">
+			<label>{{ _("From") }}<input type="date" name="from_date" class="form-control" required></label>
+			<label>{{ _("To") }}<input type="date" name="to_date" class="form-control" required></label>
+		</div>
+		<label>{{ _("Reason") }}<textarea name="reason" class="form-control" rows="3" required maxlength="1000"></textarea></label>
+		<button type="submit" class="btn btn-primary mt-2">{{ _("Send to Class Teacher") }}</button>
+	</form>
+
+	<div class="edu-card">
+		<h4>{{ _("Previous Requests") }}</h4>
+		<table class="table edu-table">
+			<thead><tr><th>{{ _("Dates") }}</th><th>{{ _("Days") }}</th><th>{{ _("Reason") }}</th><th>{{ _("Status") }}</th></tr></thead>
+			<tbody>
+			{% for l in leaves %}
+			<tr>
+				<td>{{ frappe.format(l.from_date, {"fieldtype": "Date"}) }} – {{ frappe.format(l.to_date, {"fieldtype": "Date"}) }}</td>
+				<td>{{ l.total_days }}</td><td>{{ l.reason }}</td>
+				<td><span class="edu-pill edu-pill--{{ l.status|lower }}">{{ _(l.status) }}</span></td>
+			</tr>
+			{% else %}
+			<tr><td colspan="4" class="text-muted">{{ _("No leave requests yet.") }}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	const form = document.getElementById("edu-leave-form");
+	if (!form) return;
+	const today = new Date().toISOString().slice(0, 10);
+	form.from_date.min = today;
+	form.to_date.min = today;
+	form.from_date.addEventListener("change", () => (form.to_date.min = form.from_date.value));
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		frappe.call({
+			method: "edu_sphere.api.submit_leave_request",
+			args: Object.fromEntries(new FormData(form).entries()),
+			freeze: true,
+			callback(r) {
+				if (r.message) {
+					frappe.msgprint({ message: __("Leave request {0} sent to the class teacher.", [r.message]), indicator: "green" });
+					setTimeout(() => window.location.reload(), 1200);
+				}
+			},
+		});
+	});
+})();
+</script>
+{% endblock %}
