@@ -181,7 +181,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/edu_sphere --branch version-15
+bench get-app https://github.com/usama425/edu_sphere --branch version-14
 
 # install on any site (ERPNext is not needed)
 bench --site your-site.local install-app edu_sphere
