@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "edu_sphere",
 		"logo": "/assets/edu_sphere/images/edusphere-logo.svg",
 		"title": "EduSphere",
-		"route": "/desk/edusphere",
+		"route": "/app/edusphere",
 		"has_permission": "edu_sphere.utils.permissions.has_app_permission",
 	}
 ]

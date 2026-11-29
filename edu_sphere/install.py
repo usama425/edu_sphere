@@ -99,7 +99,7 @@ def after_install():
 	setup_settings()
 	create_admission_workflow()
 	frappe.db.commit()
-	print(_("EduSphere installed. Open /desk/edusphere to get started."))
+	print(_("EduSphere installed. Open /app/edusphere to get started."))
 
 
 def after_migrate():

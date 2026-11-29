@@ -181,7 +181,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/edu_sphere --branch version-16
+bench get-app https://github.com/usama425/edu_sphere --branch version-15
 
 # install on any site (ERPNext is not needed)
 bench --site your-site.local install-app edu_sphere
@@ -200,7 +200,7 @@ On install, EduSphere creates:
 
 ## Getting started
 
-1. Open **EduSphere** from the apps screen (the sidebar on v14), or go to `/desk/edusphere`.
+1. Open **EduSphere** from the apps screen (the sidebar on v14), or go to `/app/edusphere`.
 2. Create an **Academic Year** and its **Terms**, then choose them as current in **School Settings**. Add the school name, logo and principal signature for printouts while you are there.
 3. Create **School Classes** with their subjects, then a **Class Section** for each class (e.g. *Grade 5-A*).
 4. Add **Teachers** and click **Create User** so they can log in.

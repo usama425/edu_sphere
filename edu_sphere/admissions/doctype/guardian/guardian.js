@@ -15,7 +15,7 @@ frappe.ui.form.on("Guardian", {
 		frm.call("get_children").then(({ message }) => {
 			if (!message || !message.length) return;
 			const links = message
-				.map((c) => `<a href="/desk/student/${encodeURIComponent(c.student)}">${frappe.utils.escape_html(c.student)}</a> (${__(c.relation)})`)
+				.map((c) => `<a href="/app/student/${encodeURIComponent(c.student)}">${frappe.utils.escape_html(c.student)}</a> (${__(c.relation)})`)
 				.join(", ");
 			frm.dashboard.set_headline_alert(`${__("Children")}: ${links}`);
 		});

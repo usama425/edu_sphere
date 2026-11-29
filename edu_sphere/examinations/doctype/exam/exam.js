@@ -65,7 +65,7 @@ function show_progress(frm) {
 			if (!e) return `<td class="missing">—</td>`;
 			const cls = e.docstatus === 1 ? "done" : "draft";
 			const label = e.docstatus === 1 ? `✔ ${format_number(e.average_marks || 0, null, 1)}` : __("Draft");
-			return `<td class="${cls}"><a href="/desk/marks-entry/${encodeURIComponent(e.name)}">${label}</a></td>`;
+			return `<td class="${cls}"><a href="/app/marks-entry/${encodeURIComponent(e.name)}">${label}</a></td>`;
 		};
 		let html = `<table class="edu-progress"><tr><th>${__("Section")}</th>${subjects.map((s) => `<th>${frappe.utils.escape_html(s)}</th>`).join("")}<th>${__("Report Cards")}</th></tr>`;
 		p.sections.forEach((section) => {
