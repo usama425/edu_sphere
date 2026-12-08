@@ -41,7 +41,7 @@ def guardian_emails(student: str, primary_only: bool = False) -> list[str]:
 
 
 def notify_users(users, subject, message, doctype=None, name=None):
-	users = [u for u in users or [] if u and u not in ("Guest",)]
+	users = [u for u in users or [] if u and u != "Guest"]
 	if not users:
 		return
 	try:
