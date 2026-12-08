@@ -126,13 +126,11 @@ def _load_warnings(doc, mine) -> list[str]:
 				"Teacher Subject", filters={"parent": teacher, "parenttype": "Teacher"}, pluck="subject"
 			)
 		)
-		for s in mine:
-			if s["teacher"] == teacher and s["subject"] and subjects and s["subject"] not in subjects:
-				warnings.append(
-					_("{0} is not listed as teaching {1}.").format(
-						info.get("teacher_name") or teacher, s["subject"]
-					)
-				)
+		warnings.extend(
+			_("{0} is not listed as teaching {1}.").format(info.get("teacher_name") or teacher, s["subject"])
+			for s in mine
+			if s["teacher"] == teacher and s["subject"] and subjects and s["subject"] not in subjects
+		)
 		load = frappe.db.sql(
 			"""select count(*) from `tabTimetable Slot` ts
 			join `tabTimetable` tt on tt.name = ts.parent and ts.parenttype = 'Timetable'
