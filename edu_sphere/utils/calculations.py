@@ -79,13 +79,13 @@ def find_clashes(slots: list[dict], key: str) -> list[tuple[dict, dict]]:
 	for i, a in enumerate(slots):
 		if not a.get(key):
 			continue
-		for b in slots[i + 1 :]:
-			if (
-				b.get(key) == a[key]
-				and b["day"] == a["day"]
-				and overlaps(a["start_time"], a["end_time"], b["start_time"], b["end_time"])
-			):
-				clashes.append((a, b))
+		clashes.extend(
+			(a, b)
+			for b in slots[i + 1 :]
+			if b.get(key) == a[key]
+			and b["day"] == a["day"]
+			and overlaps(a["start_time"], a["end_time"], b["start_time"], b["end_time"])
+		)
 	return clashes
 
 
