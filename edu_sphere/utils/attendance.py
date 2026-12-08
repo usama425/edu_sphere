@@ -20,7 +20,7 @@ def get_counts(student: str, from_date=None, to_date=None) -> dict:
 		where {" and ".join(conditions)} group by e.status""",
 		values,
 	)
-	return {status: count for status, count in rows}
+	return dict(rows)
 
 
 def get_percent(student: str, from_date=None, to_date=None) -> float:
