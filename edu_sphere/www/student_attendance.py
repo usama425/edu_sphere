@@ -23,11 +23,10 @@ def get_context(context):
 	start, end = getdate(get_first_day(month)), getdate(get_last_day(month))
 	records = {str(r.date): r for r in get_daily_records(context.student.name, start, end)}
 
-	weeks = []
-	for week in calendar.Calendar(firstweekday=0).monthdatescalendar(start.year, start.month):
-		weeks.append(
-			[{"date": d, "in_month": d.month == start.month, "record": records.get(str(d))} for d in week]
-		)
+	weeks = [
+		[{"date": d, "in_month": d.month == start.month, "record": records.get(str(d))} for d in week]
+		for week in calendar.Calendar(firstweekday=0).monthdatescalendar(start.year, start.month)
+	]
 	counts = get_counts(context.student.name, start, end)
 	context.update(
 		{
