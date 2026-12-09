@@ -55,7 +55,9 @@ class TestExamResults(FrappeTestCase):
 		result = self.exam.generate_grade_cards()
 		self.assertEqual(result["created"], 4)
 
-		card = lambda n: frappe.get_doc("Grade Card", {"student": self.students[n], "exam": self.exam.name})  # noqa: E731
+		def card(n):
+			return frappe.get_doc("Grade Card", {"student": self.students[n], "exam": self.exam.name})
+
 		ann, ben, cat, dan = card("Ann"), card("Ben"), card("Cat"), card("Dan")
 		self.assertEqual(ann.total_marks, 135)
 		self.assertEqual(ann.percentage, 90)
