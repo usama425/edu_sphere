@@ -24,10 +24,11 @@ def send_email(
 			attachments=attachments,
 			now=now,
 		)
-		return True
 	except Exception:
 		frappe.log_error(title="EduSphere: email failed")
 		return False
+	else:
+		return True
 
 
 def guardian_emails(student: str, primary_only: bool = False) -> list[str]:
